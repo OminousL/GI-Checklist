@@ -342,6 +342,26 @@
             </ul>
         </div>
 
+        <!-- Tridaily Tasks Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Tridaily Tasks</h2>
+                    <span id="tridaily-counter" class="counter">0/0</span>
+                </div>
+                <div class="controls">
+                    <button class="btn-outline" onclick="showResetModal('tridaily')">Reset Progress</button>
+                </div>
+            </div>
+        
+            <form class="add-task-form" onsubmit="handleAddTask(event, 'tridaily')">
+                <input type="text" id="tridaily-input" placeholder="Add a tridaily task..." required>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        
+            <ul id="tridaily-list" class="task-list"></ul>
+        </div>
+
         <!-- Weekly Tasks Section -->
         <div class="section-card">
             <div class="section-header">
@@ -362,6 +382,46 @@
             <ul id="weekly-list" class="task-list">
                 <!-- Weekly items injected here -->
             </ul>
+        </div>
+
+        <!-- Weekly Battle Pass Tasks Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Weekly Battle Pass</h2>
+                    <span id="weeklyBP-counter" class="counter">0/0</span>
+                </div>
+                <div class="controls">
+                    <button class="btn-outline" onclick="showResetModal('weeklyBP')">Reset Progress</button>
+                </div>
+            </div>
+        
+            <form class="add-task-form" onsubmit="handleAddTask(event, 'weeklyBP')">
+                <input type="text" id="weeklyBP-input" placeholder="Add a Battle Pass task..." required>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        
+            <ul id="weeklyBP-list" class="task-list"></ul>
+        </div>
+
+        <!-- Monthly Tasks Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Monthly Tasks</h2>
+                    <span id="monthly-counter" class="counter">0/0</span>
+                </div>
+                <div class="controls">
+                    <button class="btn-outline" onclick="showResetModal('monthly')">Reset Progress</button>
+                </div>
+            </div>
+        
+            <form class="add-task-form" onsubmit="handleAddTask(event, 'monthly')">
+                <input type="text" id="monthly-input" placeholder="Add a monthly task..." required>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        
+            <ul id="monthly-list" class="task-list"></ul>
         </div>
 
         <!-- Yearly Tasks Section -->
@@ -403,7 +463,10 @@
         // --- State Management ---
         let state = {
             daily: [],
+            tridaily: [],
             weekly: [],
+            weeklyBP: [],
+            monthly: [],
             yearly: []
         };
 
@@ -506,13 +569,31 @@
                 // Load existing saved data
                 state = JSON.parse(saved);
             
-                // Make sure all task categories exist
-                if (!state.daily) state.daily = [];
-                if (!state.weekly) state.weekly = [];
-                if (!state.yearly) state.yearly = [];
-
-                // Populate yearly defaults if they haven't been added yet
-                if (state.yearly.length === 0) {
+               // Make sure all categories exist
+                if (!Array.isArray(state.daily)) state.daily = [];
+                if (!Array.isArray(state.tridaily)) {
+                    state.tridaily = defaultTridaily.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+                }
+                if (!Array.isArray(state.weekly)) state.weekly = [];
+                if (!Array.isArray(state.weeklyBP)) {
+                    state.weeklyBP = defaultWeeklyBP.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+                }
+                if (!Array.isArray(state.monthly)) {
+                    state.monthly = defaultMonthly.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+                }
+                if (!Array.isArray(state.yearly)) {
                     state.yearly = defaultYearly.map(text => ({
                         id: crypto.randomUUID(),
                         text,
@@ -520,32 +601,29 @@
                     }));
                 }
         
+                // Save the migrated data
                 saveState();
+        
             } else {
-            // First time load
-            state.daily = defaultDaily.map(text => ({
-                id: crypto.randomUUID(),
-                text,
-                completed: false
-            }));
-    
-            state.weekly = defaultWeekly.map(text => ({
-                id: crypto.randomUUID(),
-                text,
-                completed: false
-            }));
-    
-            state.yearly = defaultYearly.map(text => ({
-                id: crypto.randomUUID(),
-                text,
-                completed: false
-            }));
-    
-            saveState();
+                // First time load
+                const createTasks = (tasks) => tasks.map(text => ({
+                    id: crypto.randomUUID(),
+                    text,
+                    completed: false
+                }));
+        
+                state.daily = createTasks(defaultDaily);
+                state.tridaily = createTasks(defaultTridaily);
+                state.weekly = createTasks(defaultWeekly);
+                state.weeklyBP = createTasks(defaultWeeklyBP);
+                state.monthly = createTasks(defaultMonthly);
+                state.yearly = createTasks(defaultYearly);
+        
+                saveState();
+            }
+        
+            render();
         }
-    
-        render();
-    }
 
         function saveState() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -554,8 +632,12 @@
 
         function render() {
             renderList('daily');
+            renderList('tridaily');
             renderList('weekly');
+            renderList('weeklyBP');
+            renderList('monthly');
             renderList('yearly');
+        
             updateCounters();
         }
 
@@ -580,11 +662,21 @@
         }
 
         function updateCounters() {
-            const types = ['daily', 'weekly', 'yearly'];
+            const types = [
+                'daily',
+                'tridaily',
+                'weekly',
+                'weeklyBP',
+                'monthly',
+                'yearly'
+            ];
+        
             types.forEach(type => {
                 const total = state[type].length;
                 const completed = state[type].filter(t => t.completed).length;
-                document.getElementById(`${type}-counter`).textContent = `${completed}/${total}`;
+        
+                document.getElementById(`${type}-counter`).textContent =
+                    `${completed}/${total}`;
             });
         }
 
@@ -656,12 +748,18 @@
         };
 
         window.showResetModal = function(type) {
-            const title = type === 'daily'
-                ? 'Reset Daily Progress?'
-                : type === 'weekly'
-                    ? 'Reset Weekly Progress?'
-                    : 'Reset Yearly Progress?';
+            const titles = {
+                daily: 'Reset Daily Progress?',
+                tridaily: 'Reset Tridaily Progress?',
+                weekly: 'Reset Weekly Progress?',
+                weeklyBP: 'Reset Weekly Battle Pass Progress?',
+                monthly: 'Reset Monthly Progress?',
+                yearly: 'Reset Yearly Progress?'
+            };
+        
+            const title = titles[type] || 'Reset Progress?';
             const body = `This will uncheck all ${type} tasks. Your custom tasks will not be deleted.`;
+        
             openModal(
                 title,
                 body,
