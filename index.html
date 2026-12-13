@@ -501,14 +501,28 @@
 
         function init() {
             const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (saved) {
+                // Load existing saved data
+                state = JSON.parse(saved);
             
-            // Make sure all task categories exist
-            if (!state.daily) state.daily = [];
-            if (!state.weekly) state.weekly = [];
-            if (!state.yearly) state.yearly = [];
-    
-            saveState();
-        } else {
+                // Make sure all task categories exist
+                if (!state.daily) state.daily = [];
+                if (!state.weekly) state.weekly = [];
+                if (!state.yearly) state.yearly = [];
+
+                // Populate yearly defaults if they haven't been added yet
+                if (state.yearly.length === 0) {
+                    state.yearly = defaultYearly.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+                }
+        
+                saveState();
+            } else {
+            // First time load
             state.daily = defaultDaily.map(text => ({
                 id: crypto.randomUUID(),
                 text,
