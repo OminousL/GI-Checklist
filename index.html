@@ -586,11 +586,11 @@
             } else {
                 // First time load
                 state.daily = defaultDaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weekly = defaultTridaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
+                state.tridaily = defaultTridaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 state.weekly = defaultWeekly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weekly = defaultWeeklyBP.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weekly = defaultMonthly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weekly = defaultYearly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
+                state.weeklybp = defaultWeeklyBP.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
+                state.monthly = defaultMonthly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
+                state.yearly = defaultYearly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 saveState();
             }
             render();
