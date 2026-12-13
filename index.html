@@ -6,11 +6,11 @@
     <title>Genshn Impact - Routine Tracker</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
+            --bg-color: #1b2d40;
+            --card-bg: #3f5469;
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
-            --accent: #38bdf8;
+            --accent: #59AFFF;
             --accent-hover: #0ea5e9;
             --danger: #ef4444;
             --success: #22c55e;
@@ -365,6 +365,29 @@
         </div>
     </div>
 
+        <!-- Yearly Tasks Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Yearly Tasks</h2>
+                    <span id="yearly-counter" class="counter">0/0</span>
+                </div>
+                <div class="controls">
+                    <button class="btn-outline" onclick="showResetModal('yearly')">Reset Progress</button>
+                </div>
+            </div>
+
+            <form class="add-task-form" onsubmit="handleAddTask(event, 'yearly')">
+                <input type="text" id="yearly-input" placeholder="Add a yearly task..." required>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+
+            <ul id="yearly-list" class="task-list">
+                <!-- Yearlly items injected here -->
+            </ul>
+        </div>
+    </div>
+
     <!-- Confirmation Modal -->
     <div id="modal-overlay" class="modal-overlay">
         <div class="modal">
@@ -381,7 +404,8 @@
         // --- State Management ---
         let state = {
             daily: [],
-            weekly: []
+            weekly: [],
+            yearly: []
         };
 
         const STORAGE_KEY = 'wuwa_routine_data';
@@ -444,15 +468,7 @@
         const defaultMonthly = [
             "Spiral Abyss",
             "Stygian Onslaught",
-            "Imaginarium Theater",
-            "Use 20 guaranteed boss Echo drops",
-            "Farm 4-cost Echoes if needed",
-            "Check Tower of Adversity shop rewards",
-            "Check Whimpering Waves shop rewards",
-            "Check Hologram shop rewards",
-            "Complete weekly bosses",
-            "Complete all time-limited events before reset",
-            "Reset and review checklist before weekly reset"
+            "Imaginarium Theater"
         ];
 
         const defaultYearly = [
@@ -492,6 +508,7 @@
                 // First time load
                 state.daily = defaultDaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 state.weekly = defaultWeekly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
+                state.yearly = defaultYearly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 saveState();
             }
             render();
@@ -505,6 +522,7 @@
         function render() {
             renderList('daily');
             renderList('weekly');
+            renderList('yearly');
             updateCounters();
         }
 
@@ -529,7 +547,7 @@
         }
 
         function updateCounters() {
-            const types = ['daily', 'weekly'];
+            const types = ['daily', 'weekly', 'yearly'];
             types.forEach(type => {
                 const total = state[type].length;
                 const completed = state[type].filter(t => t.completed).length;
@@ -605,7 +623,7 @@
         };
 
         window.showResetModal = function(type) {
-            const title = type === 'daily' ? 'Reset Daily Progress?' : 'Reset Weekly Progress?';
+            const title = type === 'daily' ? 'Reset Daily Progress?' : 'Reset Weekly Progress?' : 'Reset Yearly Progress?';
             const body = `This will uncheck all ${type} tasks. Your custom tasks will not be deleted.`;
             openModal(
                 title,
