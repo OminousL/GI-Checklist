@@ -564,8 +564,25 @@
             const saved = localStorage.getItem(STORAGE_KEY);
 
             if (saved) {
-                // Load existing saved data
                 state = JSON.parse(saved);
+
+                // One-time update of original GitHub task lists
+                if (!localStorage.getItem('customTasksUpdated')) {
+        
+                    state.daily = defaultDaily.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+        
+                    state.weekly = defaultWeekly.map(text => ({
+                        id: crypto.randomUUID(),
+                        text,
+                        completed: false
+                    }));
+        
+                    localStorage.setItem('customTasksUpdated', 'true');
+                }
             
                // Make sure all categories exist
                 if (!Array.isArray(state.daily)) state.daily = [];
@@ -616,7 +633,8 @@
                 state.weeklyBP = createTasks(defaultWeeklyBP);
                 state.monthly = createTasks(defaultMonthly);
                 state.yearly = createTasks(defaultYearly);
-        
+
+                localStorage.setItem('customTasksUpdated', 'true');
                 saveState();
             }
         
