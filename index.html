@@ -382,7 +382,7 @@
             </form>
 
             <ul id="yearly-list" class="task-list">
-                <!-- Yearlly items injected here -->
+                <!-- Yearly items injected here -->
             </ul>
         </div>
     </div>
@@ -501,17 +501,37 @@
 
         function init() {
             const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                state = JSON.parse(saved);
-            } else {
-                // First time load
-                state.daily = defaultDaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weekly = defaultWeekly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.yearly = defaultYearly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                saveState();
-            }
-            render();
+            
+            // Make sure all task categories exist
+            if (!state.daily) state.daily = [];
+            if (!state.weekly) state.weekly = [];
+            if (!state.yearly) state.yearly = [];
+    
+            saveState();
+        } else {
+            state.daily = defaultDaily.map(text => ({
+                id: crypto.randomUUID(),
+                text,
+                completed: false
+            }));
+    
+            state.weekly = defaultWeekly.map(text => ({
+                id: crypto.randomUUID(),
+                text,
+                completed: false
+            }));
+    
+            state.yearly = defaultYearly.map(text => ({
+                id: crypto.randomUUID(),
+                text,
+                completed: false
+            }));
+    
+            saveState();
         }
+    
+        render();
+    }
 
         function saveState() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -622,7 +642,11 @@
         };
 
         window.showResetModal = function(type) {
-            const title = type === 'daily' ? 'Reset Daily Progress?' : 'Reset Weekly Progress?' : 'Reset Yearly Progress?';
+            const title = type === 'daily'
+                ? 'Reset Daily Progress?'
+                : type === 'weekly'
+                    ? 'Reset Weekly Progress?'
+                    : 'Reset Yearly Progress?';
             const body = `This will uncheck all ${type} tasks. Your custom tasks will not be deleted.`;
             openModal(
                 title,
