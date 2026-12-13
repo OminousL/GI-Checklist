@@ -342,28 +342,6 @@
             </ul>
         </div>
 
-        <!-- Tridaily Tasks Section -->
-        <div class="section-card">
-            <div class="section-header">
-                <div class="section-title">
-                    <h2>Tridaily Tasks</h2>
-                    <span id="daily-counter" class="counter">0/0</span>
-                </div>
-                <div class="controls">
-                    <button class="btn-outline" onclick="showResetModal('tridaily')">Reset Progress</button>
-                </div>
-            </div>
-
-            <form class="add-task-form" onsubmit="handleAddTask(event, 'tridaily')">
-                <input type="text" id="tridaily-input" placeholder="Add a tridaily task..." required>
-                <button type="submit" class="btn-primary">Add</button>
-            </form>
-
-            <ul id="tridaily-list" class="task-list">
-                <!-- Tridaily items injected here -->
-            </ul>
-        </div>
-
         <!-- Weekly Tasks Section -->
         <div class="section-card">
             <div class="section-header">
@@ -387,75 +365,6 @@
         </div>
     </div>
 
-        <!-- Weekly BP Tasks Section -->
-        <div class="section-card">
-            <div class="section-header">
-                <div class="section-title">
-                    <h2>Weekly BP Tasks</h2>
-                    <span id="weeklybp-counter" class="counter">0/0</span>
-                </div>
-                <div class="controls">
-                    <button class="btn-outline" onclick="showResetModal('weeklybp')">Reset Progress</button>
-                </div>
-            </div>
-
-            <form class="add-task-form" onsubmit="handleAddTask(event, 'weeklybp')">
-                <input type="text" id="weeklybp-input" placeholder="Add a weekly bp task..." required>
-                <button type="submit" class="btn-primary">Add</button>
-            </form>
-
-            <ul id="weeklybp-list" class="task-list">
-                <!-- Weekly BP items injected here -->
-            </ul>
-        </div>
-    </div>
-
-        <!-- Monthly Tasks Section -->
-        <div class="section-card">
-            <div class="section-header">
-                <div class="section-title">
-                    <h2>Monthly Tasks</h2>
-                    <span id="monthly-counter" class="counter">0/0</span>
-                </div>
-                <div class="controls">
-                    <button class="btn-outline" onclick="showResetModal('monthly')">Reset Progress</button>
-                </div>
-            </div>
-
-            <form class="add-task-form" onsubmit="handleAddTask(event, 'monthly')">
-                <input type="text" id="monthly-input" placeholder="Add a monthly task..." required>
-                <button type="submit" class="btn-primary">Add</button>
-            </form>
-
-            <ul id="monthly-list" class="task-list">
-                <!-- Monthly items injected here -->
-            </ul>
-        </div>
-    </div>
-
-        <!-- Yearly Tasks Section -->
-        <div class="section-card">
-            <div class="section-header">
-                <div class="section-title">
-                    <h2>Yearly Tasks</h2>
-                    <span id="yearly-counter" class="counter">0/0</span>
-                </div>
-                <div class="controls">
-                    <button class="btn-outline" onclick="showResetModal('yearly')">Reset Progress</button>
-                </div>
-            </div>
-
-            <form class="add-task-form" onsubmit="handleAddTask(event, 'yearly')">
-                <input type="text" id="weekly-input" placeholder="Add a yearly task..." required>
-                <button type="submit" class="btn-primary">Add</button>
-            </form>
-
-            <ul id="yearly-list" class="task-list">
-                <!-- Yearly items injected here -->
-            </ul>
-        </div>
-    </div>
-
     <!-- Confirmation Modal -->
     <div id="modal-overlay" class="modal-overlay">
         <div class="modal">
@@ -472,14 +381,10 @@
         // --- State Management ---
         let state = {
             daily: [],
-            tridaily: [],
-            weekly: [],
-            weeklybp: [],
-            monthly: [],,
-            yearly: []
+            weekly: []
         };
 
-        const STORAGE_KEY = 'gi_routine_data';
+        const STORAGE_KEY = 'wuwa_routine_data';
 
         // --- Default Tasks ---
         const defaultDaily = [
@@ -586,11 +491,7 @@
             } else {
                 // First time load
                 state.daily = defaultDaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.tridaily = defaultTridaily.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 state.weekly = defaultWeekly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.weeklybp = defaultWeeklyBP.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.monthly = defaultMonthly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
-                state.yearly = defaultYearly.map(text => ({ id: crypto.randomUUID(), text, completed: false }));
                 saveState();
             }
             render();
@@ -603,11 +504,7 @@
 
         function render() {
             renderList('daily');
-            renderList('tridaily');
             renderList('weekly');
-            renderList('weeklybp');
-            renderList('monthly');
-            renderList('yearly');
             updateCounters();
         }
 
@@ -632,7 +529,7 @@
         }
 
         function updateCounters() {
-            const types = ['daily', 'tridaily', 'weekly', 'weeklybp', 'monthly', 'yearly'];
+            const types = ['daily', 'weekly'];
             types.forEach(type => {
                 const total = state[type].length;
                 const completed = state[type].filter(t => t.completed).length;
@@ -708,7 +605,7 @@
         };
 
         window.showResetModal = function(type) {
-            const title = type === 'daily' ? 'Reset Daily Progress?' : 'Reset Tridaily Progress?' : 'Reset Weekly Progress?' : 'Reset Weekly BP Progress?' : 'Reset Monthly Progress?' : 'Reset Yearly Progress?';
+            const title = type === 'daily' ? 'Reset Daily Progress?' : 'Reset Weekly Progress?';
             const body = `This will uncheck all ${type} tasks. Your custom tasks will not be deleted.`;
             openModal(
                 title,
