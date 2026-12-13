@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wuthering Waves - Routine Tracker</title>
+    <title>Genshn Impact - Routine Tracker</title>
     <style>
         :root {
             --bg-color: #0f172a;
@@ -317,7 +317,7 @@
     <div class="container">
         <header>
             <h1>WuWa Routine</h1>
-            <p class="subtitle">Wuthering Waves Daily & Weekly Checklist</p>
+            <p class="subtitle">Genshin Impact Daily & Weekly Checklist</p>
         </header>
 
         <!-- Daily Tasks Section -->
@@ -388,23 +388,63 @@
 
         // --- Default Tasks ---
         const defaultDaily = [
-            "Spend Waveplates",
-            "Do Nightmare Purification",
-            "Do Tacet Discord Nest / Echo Nest",
-            "Use interactive map while exploring",
-            "Check third-party patch events",
-            "Check Discord sign-in",
-            "Check Twitch drops",
-            "Break rocks for credits",
-            "Track hidden achievements",
-            "Do daily event progress"
+            "Daily Log In Rewards",
+            "Spend Resin",
+            "Claim and send out Expeditions",
+            "Check for Commission Achievements",
+            "Teapot Currency (3 Days)",
+            "Teapot Plants (3 Days)",
+            "Teapot Friendship (3 Days)",
+            "Fish",
+            "Artifact Run",
+            "Leylines for Material Drops",
+            "Mining Areas",
+            "Forge Ore"
+        ];
+        
+        const defaultTridaily = [
+           "Teapot Currency",
+            "Teapot Plants",
+            "Teapot Friendship"
         ];
 
         const defaultWeekly = [
-            "Complete Thousand Gateways",
-            "Claim free Echoes and Astrites from Thousand Gateways",
-            "Craft weekly XP materials in Synthesis",
-            "Craft tuners if needed",
+            "Trounce Domains (1)",
+            "Trounce Domains (2)",
+            "Trounce Domains (3)",
+            "Teapot - Buy from Shop",
+            "Artifact Transmuter",
+            "Parametric Transmuter",
+            "Crystal Flytrap",
+            "Requests",
+            "Bounties",
+            "Check Limited-Time Events",
+            "Redeem any New Codes"
+        ];
+
+        const defaultWeeklyBP = [
+            "Defeat Boss (1)",
+            "Defeat Boss (2)",
+            "Defeat Boss (3)",
+            "Defeat Boss (4)",
+            "Defeat Boss (5)",
+            "Defeat Boss (6)",
+            "Defeat Boss (7)",
+            "Defeat Boss (8)",
+            "Defeat Boss (9)",
+            "Defeat Boss (10)",
+            "Teapot — Claim 10 Furniture",
+            "Teapot — Claim 20 Ore",
+            "Teapot — Cook 20 Dishes",
+            "Teapot - Buy from Shop",
+            "Teapot - Sunday Night - Craft Furniture (10)",
+            "Teapot - Sunday Night - Forge Ore (20)"
+        ];
+
+        const defaultMonthly = [
+            "Spiral Abyss",
+            "Stygian Onslaught",
+            "Imaginarium Theater",
             "Use 20 guaranteed boss Echo drops",
             "Farm 4-cost Echoes if needed",
             "Check Tower of Adversity shop rewards",
@@ -413,6 +453,33 @@
             "Complete weekly bosses",
             "Complete all time-limited events before reset",
             "Reset and review checklist before weekly reset"
+        ];
+
+        const defaultYearly = [
+            "Buy Wishes (Jan)",
+            "Redeem any New Codes (Jan)",
+            "Buy Wishes (Feb)",
+            "Redeem any New Codes (Feb)",
+            "Buy Wishes (Mar)",
+            "Redeem any New Codes (Mar)",
+            "Buy Wishes (Apr)",
+            "Redeem any New Codes (Apr)",
+            "Buy Wishes (May)",
+            "Redeem any New Codes (May)",
+            "Buy Wishes (Jun)",
+            "Redeem any New Codes (Jun)",
+            "Buy Wishes (July)",
+            "Redeem any New Codes (Jul)",
+            "Buy Wishes (Aug)",
+            "Redeem any New Codes (Aug)",
+            "Buy Wishes (Sep)",
+            "Redeem any New Codes (Sep)",
+            "Buy Wishes (Oct)",
+            "Redeem any New Codes (Oct)",
+            "Buy Wishes (Nov)",
+            "Redeem any New Codes (Nov)",
+            "Buy Wishes (Dec)",
+            "Redeem any New Codes (Dec)" 
         ];
 
         // --- Core Functions ---
